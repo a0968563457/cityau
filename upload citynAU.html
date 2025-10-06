@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✈️AU x 小綠人 City乘車✈️</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background-color: #ffffff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #008450;
+    }
+    label {
+      font-size: 15px;
+      margin-top: 10px;
+      display: block;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #00c300;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00b000;
+    }
+    .note {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>✈️AU x 小綠人 City乘車✈️</h2>
+    <label>📅 日期</label>
+    <input type="date" id="date">
+    <label>⏰ 時間</label>
+    <input type="time" id="time">
+    <label>🚏 上車地點</label>
+    <input type="text" id="pickup" placeholder="請輸入上車地點">
+    <label>🏁 下車地點</label>
+    <input type="text" id="dropoff" placeholder="請輸入下車地點">
+    <label>👥 人數</label>
+    <input type="number" id="people" min="1" max="10" placeholder="請輸入人數">
+    <label>🧳 行李</label>
+    <input type="number" id="luggage" min="0" max="10" placeholder="請輸入件數">
+    <label>📝 備註</label>
+    <textarea id="note" maxlength="150" placeholder="最多150字"></textarea>
+    <button onclick="sendToLine()">傳送至 LINE@</button>
+    <div class="note">0 / 150</div>
+  </div>
+  <script>
+    const noteField = document.getElementById('note');
+    const noteCount = document.querySelector('.note');
+    noteField.addEventListener('input', () => {
+      noteCount.textContent = `${noteField.value.length} / 150`;
+    });
+    function sendToLine() {
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const pickup = document.getElementById('pickup').value;
+      const dropoff = document.getElementById('dropoff').value;
+      const people = document.getElementById('people').value;
+      const luggage = document.getElementById('luggage').value;
+      const note = document.getElementById('note').value;
+      const message = `✈️AU x 小綠人 City乘車✈️%0A📅 日期：${date}%0A⏰ 時間：${time}%0A🚏 上車：${pickup}%0A🏁 下車：${dropoff}%0A👥 人數：${people}%0A🧳 行李：${luggage}%0A📝 備註：${note}`;
+      const lineUrl = `https://line.me/R/ti/p/@qpu0615s?text=${message}`;
+      window.open(lineUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
+
+
